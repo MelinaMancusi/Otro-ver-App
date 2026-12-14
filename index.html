@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>otrover — Una lectura para compartir</title>
+<meta name="claude:search" content="Landing page de un proyecto de tesis de diseño: una intervención urbana de lectura multisensorial que conecta la Biblioteca Argentina para Ciegos con el Parque de la Estación. Se recorre con scroll: portada a pantalla completa, palabras desenfocadas que se enfocan, escenas que avanzan paso a paso, puntos clickeables sobre el render, una línea naranja a lo largo de la página, un mapa que traza el recorrido, una app funcional se puede usar dentro de un teléfono y hay enlaces a todo el material del proyecto. Estética de estudio de diseño, gris claro y naranja, tipografía Chivo y logotipo en Lexend Deca.">
+<meta name="description" content="otrover: una intervención urbana que hace de la lectura multisensorial una experiencia colectiva y accesible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Paleta de marca: naranja #F2730A · blanco #EAEAEA · negro #202121 · verde #CFE851 · violeta #837BE0 · rosa #FF99D6 */
+:root{color-scheme:light dark;--bg:light-dark(#EAEAEA,#1c1c1c);--ink:light-dark(#202121,#ECECEC);--soft:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#bdbdbd,#3c3c3c);--card:light-dark(#f4f4f4,#262626);--or:#F2730A;--vi:#837BE0;--ve:#CFE851;--rs:#FF99D6;--k:#202121;--w:1240px;--g:clamp(16px,4vw,48px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Chivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.4vw,64px)}h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+.lab{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:18px;display:block}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch;color:var(--soft);margin-top:22px}
+section{padding:clamp(72px,11vw,140px) 0;position:relative}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.scn{position:relative}.scn .stg{position:sticky;top:0;height:100svh;overflow:hidden;display:flex}
+.scn [data-s]{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.scn [data-s].on{opacity:1;transform:none}
+.bl{display:inline-block;filter:blur(6px)}
+.fig.rv .im img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1)}.fig.rv.in .im img{clip-path:inset(0);transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.scn{height:auto!important}.scn .stg{position:static;height:auto;display:block;padding-block:60px}.scn [data-s]{opacity:1!important;transform:none!important}.bl{filter:none!important}.fig.rv .im img{clip-path:none;transform:none}.bz{position:static!important}.cs{position:relative!important;opacity:1!important;filter:none!important;transform:none!important;min-height:380px}.cs .ba,.cs .re{opacity:1;transform:none;filter:none}}
+@font-face{font-family:"Lexend Deca";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/lexend-deca-latin-500-normal.woff2) format("woff2")}
+.logo,.mark p,.big,.lx{font-family:"Lexend Deca",Chivo,system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.02em!important}
+</style>
+</head>
+<body>
+
+<!-- ============ HILO CONDUCTOR (línea fija que crece con el scroll) ============ -->
+<style>
+#hilo{position:fixed;left:clamp(6px,1.2vw,18px);top:0;bottom:0;width:4px;z-index:40;pointer-events:none}
+#hilo i{position:absolute;inset:0;background:var(--or);transform-origin:top;transform:scaleY(0)}
+#hilo b{position:absolute;left:-5px;width:14px;height:14px;border-radius:50%;background:var(--or);top:0;will-change:transform;box-shadow:0 0 0 5px color-mix(in srgb,var(--or) 25%,transparent)}
+</style>
+<div id="hilo" aria-hidden="true"><i></i><b></b></div>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.on{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 1px 0 var(--line)}
+nav.over{color:#fff}nav.over #oir{border-color:#fff}nav.over ul a::after{background:#fff}nav.over .logo{opacity:0;pointer-events:none}.logo{transition:opacity .4s}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none;line-height:1}
+.logo span{color:var(--or)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px;font-weight:700}
+nav ul a{text-decoration:none;padding:10px 0;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover::after,nav ul a.act::after{transform:scaleX(1)}
+#oir{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:none;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;min-height:44px}
+#oir.on{background:var(--or);border-color:var(--or);color:var(--k)}
+#oir svg{width:18px;height:18px}
+@media(max-width:760px){nav ul{display:none}#oir{margin-left:auto}}
+</style>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="otrover, inicio"><span>otro</span>ver</a>
+    <ul>
+      <li><a href="#concepto">Proyecto</a></li>
+      <li><a href="#recorrido">Sistema</a></li>
+      <li><a href="#decisiones">Reflexión</a></li>
+      <li><a href="#recursos">Links</a></li>
+    </ul>
+    <button id="oir" aria-pressed="false" title="Leer en voz alta la sección visible">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+      <span>Escuchar</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ 01 PORTADA ============ -->
+<style>
+#top{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden;background:var(--k);padding:0}
+#top .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform;animation:kb 10s ease-out both}
+@keyframes kb{from{scale:1.14}to{scale:1}}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,#0000 30%,#0000 60%,#0008 100%),radial-gradient(ellipse 60% 45% at center,#000a,#0000 75%);pointer-events:none}
+#top .bg{object-position:47% 50%}
+.mark{position:relative;z-index:1;text-align:center;color:#fff;animation:fade 1.8s .3s ease both}
+.mark p{font-weight:800;font-size:clamp(76px,15vw,230px);line-height:.9;letter-spacing:-.05em;text-shadow:0 6px 50px #0005}
+.mark p span{color:var(--or)}
+.brl{font-size:clamp(22px,2.6vw,34px);letter-spacing:.22em;margin-top:14px;min-height:1.3em;color:#fff}
+.brl small{display:block;font-size:13px;letter-spacing:.02em;font-weight:700;opacity:.8;margin-top:6px}
+@keyframes fade{from{opacity:0;transform:scale(.96)}}
+</style>
+<header id="top" aria-label="Portada">
+  <img class="bg" id="heroImg" src="assets/img/hero.jpg" alt="Render de la estructura de lectura: cintas metálicas naranjas en espiral cubiertas de vegetación, en el centro del Parque de la Estación, con un sendero naranja que la conecta con la ciudad.">
+  <div class="mark">
+    <p aria-label="otrover"><span>otro</span>ver</p>
+    <div class="brl" aria-label="otro ver, escrito en braille"><span id="brl"></span><small>otro ver, en braille</small></div>
+  </div>
+</header>
+
+<!-- ============ 01 CONCEPTO ============ -->
+<style>
+#concepto{padding-top:clamp(96px,14vw,180px)}
+#concepto h1{font-size:clamp(44px,7vw,104px);letter-spacing:-.04em;max-width:13ch}
+#concepto h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+#concepto h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+#concepto h1.in .w>span{transform:none}
+.cpar{font-size:clamp(20px,2vw,27px);line-height:1.4;max-width:40ch;margin-top:clamp(48px,7vw,96px);margin-left:auto}
+.cpar strong{color:var(--or);font-weight:700}
+#escS{height:260vh;padding:0}
+#escS .estg{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:64px}
+#escS .wrap{width:100%}
+.esc{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,min(360px,40vh)));justify-content:space-between}
+.esc>a:nth-of-type(2){margin-top:20vh}.esc>a:nth-of-type(3){margin-top:40vh}
+.esc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.esc path{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.esc circle{fill:var(--or);opacity:0;transition:opacity .3s}
+.esc circle.on{opacity:1}
+.esc>a{position:relative;z-index:1;display:block;text-decoration:none;opacity:0;filter:blur(10px);transition:opacity .8s,filter .9s}
+.esc>a.on{opacity:1;filter:none}
+.esc .im{overflow:hidden;aspect-ratio:3/2;border-radius:2px}
+.esc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.esc>a:hover img{transform:scale(1.06)}
+.esc small{display:block;font-size:13px;font-weight:700;color:var(--or);margin-top:14px}
+.esc b{display:block;font-weight:800;font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin-top:4px}
+.esc p{font-size:15px;color:var(--soft);margin-top:6px;max-width:30ch}
+@media(max-width:700px){#escS{height:auto}#escS .estg{position:static;height:auto;display:block;padding:20px 0 80px}.esc{grid-template-columns:minmax(0,1fr);gap:110px}.esc>a:nth-of-type(n){margin-top:0}.esc>a:nth-of-type(2){margin-left:12%}.esc>a:nth-of-type(3){margin-left:24%}}
+@media (prefers-reduced-motion:reduce){#escS{height:auto}#escS .estg{position:static;height:auto;padding-block:60px}.esc>a{opacity:1;filter:none}.esc circle{opacity:1}}
+</style>
+<section id="concepto">
+  <div class="wrap">
+    <span class="lab rv">01 / Concepto</span>
+    <h1 class="rv-w"><span class="w"><span>Una</span></span> <span class="w"><span style="transition-delay:.08s">lectura</span></span> <span class="w"><span style="transition-delay:.16s">que</span></span> <span class="w"><span style="transition-delay:.24s">vincula</span></span> <span class="w"><span style="transition-delay:.32s">comunidades.</span></span></h1>
+    <p class="cpar rv"><strong>Otro ver</strong> conecta dos espacios culturales de la ciudad para así conectar a dos comunidades que están aisladas. Las personas ciegas y videntes rara vez tienen oportunidades de compartir una experiencia cultural juntos. <strong>Otro ver</strong> llegó para cambiar eso.</p>
+  </div>
+</section>
+
+
+<!-- ============ QUÉ ES (palabras que se enfocan) ============ -->
+<style>
+.que .stg{align-items:center}
+.que .it{display:grid;grid-template-columns:auto minmax(0,240px);gap:22px;align-items:end;margin-top:4vh;justify-content:start}
+.que .it:nth-child(2){margin-left:8vw}.que .it:nth-child(3){margin-left:16vw}.que .it:nth-child(4){margin-left:24vw}
+.que .t{font-weight:800;font-size:clamp(36px,5.6vw,88px);line-height:1;letter-spacing:-.035em}
+.que .it:first-child .t{font-size:clamp(44px,7vw,112px)}
+.que .t .or,.que .bl{color:var(--or)}
+.que small{font-size:15px;color:var(--soft);display:block;padding-bottom:.5em}
+@media(max-width:800px){.que .it,.que .it:nth-child(n){margin-left:0;grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+
+
+<!-- ============ 02 INVESTIGACIÓN: GRÁFICO + BARRERAS ============ -->
+<style>
+.inv-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px 60px;align-items:start;margin-top:36px}
+.inv-top aside{font-style:italic;font-size:15px;color:var(--soft);border-left:3px solid var(--or);padding-left:16px}
+#investigacion{padding-bottom:20px}
+.dgs{height:420vh;padding:0;margin-bottom:clamp(100px,16vw,220px)}
+.dgs .stg{top:64px;height:calc(100svh - 64px);align-items:center}
+.invd{display:flex;justify-content:center;align-items:center;width:100%}
+.dg{display:block;width:auto;max-width:100%;height:calc(100svh - 100px);margin:0 auto}
+.dg text{font-family:Chivo,system-ui,sans-serif;font-size:38px;fill:var(--ink)}
+.dg .it{font-style:italic;font-weight:500}
+.dg .cb text,.dg .cg text{fill:#232323}
+.dg .cb text{font-weight:700}
+.dg g[data-s]{opacity:1!important;transform:none!important}
+.dg .cir{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .7s,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.dg .on .cir{opacity:1;transform:none}
+.dg .ar,.dg .hd{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dg .ar{transition:stroke-dashoffset .7s cubic-bezier(.6,0,.3,1)}
+.dg .on .ar{stroke-dashoffset:0!important}
+.dg .hd,.dg .lbl{opacity:0;transition:opacity .4s}
+.dg .on .lbl{opacity:1;transition-delay:.3s}
+.dg .on .hd{opacity:1;transition-delay:.6s}
+@media(max-width:800px){.inv-top{grid-template-columns:minmax(0,1fr)}.dgs{height:380vh;margin-bottom:0}.dg{width:100%;height:auto}}
+@media (prefers-reduced-motion:reduce){.dg .cir,.dg .hd,.dg .lbl{opacity:1;transform:none}.dg .ar{stroke-dashoffset:0!important}}
+</style>
+<section id="investigacion">
+  <div class="wrap">
+    <span class="lab rv">02 / Investigación</span>
+    <h2 class="rv">Las principales barreras<br>son actitudinales.</h2>
+    <div class="inv-top">
+      <p class="lede rv d1" style="margin:0">A partir de entrevistas, identificamos que muchos de los obstáculos que enfrentan las personas ciegas o con baja visión surgen de los prejuicios, la falta de información y la escasa empatía del entorno.</p>
+      <aside class="rv d2">Entrevistas a personas con discapacidad visual y especialistas en accesibilidad.</aside>
+    </div>
+  </div>
+</section>
+<section class="scn dgs" data-steps="5" aria-label="Gráfico del problema">
+  <div class="stg"><div class="wrap invd">
+      <svg class="dg" id="dg" viewBox="40 62 1212 980" role="img" aria-label="Gráfico del problema: las personas ciegas y las videntes consumen cada una su propia cultura y sienten que la del otro no es para ellos. Eso genera falta de espacios comunes: las personas ciegas se aíslan de las videntes, y las videntes no empatizan con las ciegas.">
+        <g data-s="0">
+          <g class="cir cb"><circle cx="200" cy="546" r="147" fill="#FF99D6"/><text x="200" y="559" text-anchor="middle">Ciegos</text></g>
+          <g class="cir cb"><circle cx="1091" cy="546" r="147" fill="#CFE851"/><text x="1091" y="559" text-anchor="middle">Videntes</text></g>
+        </g>
+        <g data-s="1">
+          <g class="cir cg"><circle cx="644" cy="274" r="121" fill="#D9D9D9"/><text x="644" y="263" text-anchor="middle">Cultura</text><text x="644" y="312" text-anchor="middle">vidente</text></g>
+          <g class="cir cg"><circle cx="644" cy="800" r="121" fill="#D9D9D9"/><text x="644" y="788" text-anchor="middle">Cultura</text><text x="644" y="838" text-anchor="middle">ciega</text></g>
+        </g>
+        <g data-s="2">
+          <path class="ar" d="M334 449 L525 339"/><text class="lbl it" x="330" y="336" text-anchor="middle">“No es</text><text class="lbl it" x="330" y="386" text-anchor="middle">para mí”</text>
+          <path class="ar" d="M956 449 L766 339"/><text class="lbl it" x="943" y="361" text-anchor="middle">Consumen</text>
+          <path class="ar" d="M334 632 L525 744"/><text class="lbl it" x="325" y="763" text-anchor="middle">Consumen</text>
+          <path class="ar" d="M956 632 L766 744"/><text class="lbl it" x="938" y="738" text-anchor="middle">“No es</text><text class="lbl it" x="938" y="788" text-anchor="middle">para mí”</text>
+        </g>
+        <g data-s="3">
+          <text class="lbl" x="644" y="507" text-anchor="middle">Falta de</text><text class="lbl" x="644" y="557" text-anchor="middle">espacios</text><text class="lbl" x="644" y="607" text-anchor="middle">comunes</text>
+          <path class="ar" d="M352 546 H525"/><path class="ar" d="M937 546 H765"/><path class="ar" d="M644 398 V446"/><path class="ar" d="M644 678 V632"/>
+        </g>
+        <g data-s="4">
+          <path class="ar" d="M198 395 V125 H1102 V395"/><text class="lbl it" x="644" y="113" text-anchor="middle">Se aíslan de</text>
+          <path class="ar" d="M1102 703 V968 H198 V703"/><text class="lbl it" x="644" y="1019" text-anchor="middle">No empatizan con</text>
+        </g>
+      </svg>
+  </div></div>
+</section>
+
+<!-- ============ 04 PREGUNTA (texto que se "lee" con el scroll) ============ -->
+<style>
+#pregunta{background:var(--or);color:var(--k);padding:0;height:180vh}
+#pregunta .stk{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+#pregunta .wrap{width:100%}
+#pregunta .lab{color:var(--k);opacity:.75}
+#preg{font-size:clamp(36px,6.2vw,84px);font-weight:800;line-height:1.06;letter-spacing:-.03em;max-width:15ch}
+#preg span{opacity:.18;transition:opacity .25s}
+#preg span.lit{opacity:1}
+</style>
+<section id="pregunta" aria-label="La pregunta que guía el proyecto">
+  <div class="stk"><div class="wrap">
+    <span class="lab">La pregunta que guía el proyecto</span>
+    <p id="preg">¿Cómo diseñar experiencias culturales enriquecedoras para personas ciegas y videntes?</p>
+  </div></div>
+</section>
+
+<!-- ============ 02 AUDIOVISUAL ============ -->
+<style>
+#video{padding-top:40px}
+.vbox{padding:0 clamp(8px,1.5vw,20px);margin-top:44px}
+.vid{position:relative;display:block;width:100%;max-width:calc((100svh - 40px) * 16 / 9);margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:var(--k);text-decoration:none;border-radius:6px;transform:scale(var(--vs,.8));transform-origin:center top;will-change:transform}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.88}
+.vid .vfr{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vid:hover img{transform:scale(1.04);opacity:1}
+.play{position:absolute;left:50%;top:50%;width:clamp(76px,9vw,112px);aspect-ratio:1;border-radius:50%;background:var(--or);translate:-50% -50%;display:grid;place-items:center;transition:scale .3s}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--or);animation:ring 2s ease-out infinite}
+@keyframes ring{to{scale:1.7;opacity:0}}
+.vid:hover .play{scale:1.08}
+.play svg{width:34%;fill:var(--k);margin-left:8%}
+.vcap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:var(--soft)}
+.pend{display:inline-block;background:var(--ve);color:var(--k);font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+
+</style>
+<section id="video">
+  <div class="wrap">
+    <span class="lab rv">04 / Audiovisual</span>
+    <h2 class="rv">Otra forma de vivir la lectura.</h2>
+  </div>
+  <div class="vbox">
+    <a class="vid" id="vidLink" href="#" aria-label="Ver el video del proyecto">
+      <img src="assets/img/banco.jpg" alt="Banco naranja de una sola cinta de metal con un texto impreso, junto al suelo podotáctil del recorrido." loading="lazy">
+      <span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+    </a>
+  </div>
+  <div class="wrap">
+    <p class="vcap"><span>Video del proyecto</span><span class="pend" id="vidPend">Pendiente de vincular</span></p>
+  </div>
+</section>
+
+<!-- ============ 05 PROPUESTA: EL RECORRIDO (mapa + primera persona) ============ -->
+<style>
+#recorrido{height:1000vh;padding:0}
+#recorrido .rs{position:sticky;top:0;height:100svh;overflow:hidden}
+.rhead{position:absolute;z-index:6;left:var(--g);top:calc(64px + 3vh);width:min(600px,calc(100% - 2 * var(--g)))}
+#recorrido.go .rhead{width:auto;max-width:calc(100% - 2 * var(--g));background:color-mix(in srgb,var(--bg) 86%,transparent);padding:10px 16px 12px;border-radius:8px;margin-left:-16px;margin-top:-10px}
+#recorrido.go .rhead .lab{margin-bottom:6px;font-size:12px}
+.rhead{transition:background .5s,padding .5s}
+.rhead h2{transition:font-size .8s cubic-bezier(.6,0,.2,1)}
+#recorrido.go .rhead h2{font-size:clamp(20px,2vw,28px)}
+.rlede{position:absolute;left:0;top:100%;width:min(600px,calc(100vw - 2 * var(--g)));margin-top:22px;transition:opacity .6s,transform .6s}
+#recorrido.go .rlede{opacity:0;transform:translateY(-16px);pointer-events:none}
+.frame{position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .9s}
+#recorrido.go .frame{opacity:1}
+
+.shot{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.shot.cur{opacity:1;pointer-events:auto}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(var(--z,1));will-change:transform}
+.shot.pend{background:var(--or);display:grid;place-items:center;padding-left:30%;color:var(--k);text-align:center}
+.shot.pend b{font-size:clamp(48px,8vw,120px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.shot.pend span{display:block;margin-top:10px}
+.shot.app{background:var(--k);display:grid;place-items:center;padding:72px 0 24px 34%}
+.shot.app .phone{height:100%;width:auto;max-width:none;aspect-ratio:9/19;margin:0}
+.shot .fx{z-index:1;left:30%}.shot[data-f="0"] .fx0,.shot[data-f="1"] .fx1,.shot[data-f="2"] .fx2{opacity:1}
+.shot .hs,.shot .hint,.shot .hcard{transition:opacity .4s}
+.shot:not([data-f="-1"]) .hs,.shot:not([data-f="-1"]) .hint,.shot:not([data-f="-1"]) .hcard{opacity:0;pointer-events:none}
+.shot .hs{position:absolute;inset:0;z-index:3}
+.shot .hint{left:auto;right:var(--g);top:calc(64px + 3vh);z-index:4}
+.shot .hcard{left:auto;right:var(--g);top:calc(64px + 3vh + 44px);bottom:auto;z-index:5}
+.cap{position:absolute;z-index:6;left:calc(var(--g) - 16px);bottom:clamp(24px,7vh,72px);width:min(340px,calc(100% - 2 * var(--g) + 44px));color:var(--ink);transition:opacity .4s}
+.cap .ci{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 86%,transparent);padding:12px 16px 14px;border-radius:8px;cursor:pointer;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cap .ci.cur{opacity:1;transform:none;transition-delay:.12s;pointer-events:auto}
+.cap .k{display:flex;gap:12px;font-size:12px;font-weight:700;color:var(--or)}
+.cap .more{all:unset;display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--or);padding-bottom:3px}
+.cap .more::after{content:"";position:absolute;inset:0;border-radius:8px}
+.cap .more:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.cap .more i{font-style:normal;transition:transform .3s}.cap .ci:hover .more i{transform:translateX(5px)}
+.cap .ci:hover{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.cap .k span:last-child{color:var(--soft)}
+.cap h3{font-size:clamp(22px,2vw,30px);margin:4px 0 6px;letter-spacing:-.025em;line-height:1.05}
+.cap p{font-size:14px;line-height:1.45;color:var(--soft)}
+.cap.hide{opacity:0;pointer-events:none}
+.mapw{--mw:clamp(220px,24vw,360px);position:absolute;right:var(--g);bottom:clamp(24px,7vh,72px);width:var(--mw);aspect-ratio:616/373;border-radius:8px;box-shadow:0 18px 40px #0005;z-index:6;transition:right .9s cubic-bezier(.6,0,.2,1),bottom .9s cubic-bezier(.6,0,.2,1),width .9s cubic-bezier(.6,0,.2,1),transform .9s cubic-bezier(.6,0,.2,1),opacity .6s}
+.mapw.lg{right:36%;bottom:46%;transform:translate(50%,50%);width:min(56%,calc((100svh - 240px) * 1.65));box-shadow:0 20px 50px #0002}
+.mapw.off{opacity:0;transform:translateY(24px);pointer-events:none}
+.mclip{position:absolute;inset:0;overflow:hidden;border-radius:8px;background:#fff}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s}
+.lc{transform-origin:73% 27%}
+.mapw.pz .lc{transform:scale(6);opacity:0}
+.lp{opacity:0;transform:scale(.5)}
+.mapw.pz .lp{opacity:1;transform:none}
+.mapw .rt{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mapw .stp{fill:#fff;stroke:var(--or);stroke-width:3;vector-effect:non-scaling-stroke}.mapw .stp.sol{fill:var(--or);stroke:none}
+.mapw .me{fill:var(--or);stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;transition:opacity .4s}
+.mapw .ring{fill:none;stroke:var(--or);stroke-width:2;vector-effect:non-scaling-stroke;animation:rg 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rg{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+.mapw .lb{position:absolute;z-index:2;font-size:14px;font-weight:700;color:#232323;background:#fffe;padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}
+.mapw.lg:not(.pz) .lb{opacity:1}
+.mapw .gr{fill:var(--ve);opacity:0;transition:opacity .5s}.mapw .gr.on{opacity:.9;animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+.mtag{position:absolute;left:10px;top:8px;z-index:2;font-size:12px;font-weight:700;color:#232323;background:#fffd;padding:3px 7px;border-radius:3px}
+.mtag{transition:all .5s}
+.mapw:not(.lg) .mtag{opacity:0}
+.mapw.lg .mtag{top:auto;bottom:100%;left:0;margin-bottom:12px;padding:0;background:none;color:var(--ink);font-size:clamp(16px,1.4vw,20px)}
+.tnum{position:absolute;z-index:6;right:var(--g);bottom:calc(clamp(24px,7vh,72px) + clamp(220px,24vw,360px) * 373 / 616 + 14px);width:clamp(220px,24vw,360px);display:flex;justify-content:space-between;opacity:0;transition:opacity .6s,bottom .6s}
+#recorrido.tlon .tnum{opacity:1}
+#recorrido.noap .tnum{bottom:clamp(24px,7vh,72px)}
+.tnum .trk{position:absolute;left:17px;right:17px;top:50%;height:3px;margin-top:-1.5px;background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:3px}
+.tnum .trk i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--or);border-radius:3px;transition:width .6s cubic-bezier(.6,0,.2,1)}
+.tnum button{position:relative;width:34px;height:34px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ink) 25%,var(--bg));background:var(--bg);font-size:12px;font-weight:800;color:var(--soft);padding:0;display:grid;place-items:center;transition:.3s}
+.tnum button.past{background:var(--or);border-color:var(--or);color:var(--k)}
+.tnum button.cur{background:var(--bg);border-color:var(--or);color:var(--ink);transform:scale(1.2)}
+.tnum button:hover{border-color:var(--or)}
+.tnum button::after{content:"";position:absolute;inset:-6px}
+@media(max-width:700px){
+ .rhead{top:calc(64px + 1.5vh)}
+ #recorrido.go .rhead{margin-left:-12px;padding:12px 14px 14px}
+ .cap{left:calc(var(--g) - 12px);width:calc(100% - 2 * var(--g) + 24px)}.cap .ci{padding:10px 12px 12px}
+ .shot img{object-position:50% 50%}
+ .shot.pend{padding:0}
+ .shot.app{padding:246px 0 200px}
+ .shot .fx{left:0}
+ .shot .hint{display:none}.shot .hcard{top:auto;bottom:200px;left:12px;right:12px;width:auto}
+ .cap{bottom:14px}.cap h3{font-size:21px}.cap p{font-size:13px}
+ .tnum{left:var(--g);right:var(--g);width:auto;top:202px;bottom:auto!important}
+ .tnum button{width:30px;height:30px;font-size:11px}
+ .mapw{--mw:46%;width:46%;right:var(--g);top:250px;bottom:auto}
+ .mapw .lb{font-size:11px;padding:2px 5px}.mapw .lbp{left:auto!important;right:2%}
+ .mapw.lg{top:50%;right:50%;bottom:auto;width:92%;transform:translate(50%,-50%)}
+}
+</style>
+<section id="propuesta" style="padding:0"></section>
+<section id="recorrido" aria-label="La propuesta: el recorrido de la BAC al Parque de la Estación">
+  <div class="rs">
+    <div class="rhead">
+      <span class="lab">05 / La propuesta</span>
+      <h2>Una lectura como<br>punto de encuentro.</h2>
+      <p class="lede rlede">Sistema de diseño integral enfocado alrededor de una experiencia de lectura inmersiva al aire libre. Busca conectar personas ciegas y videntes al conectar la Biblioteca Argentina para Ciegos (BAC) con la Biblioteca del Parque de la Estación. La propuesta combina guías sensoriales, espacios habitables, comunicación y un entorno digital complementario.</p>
+    </div>
+    <div class="frame" id="frame">
+      <div class="shot" data-k="2"><img src="assets/img/afiche-calle.jpg" alt="Afiche de otrover, Una lectura para compartir, Ciclo 1: identidad y pertenencia, pegado en una pared de ladrillo." style="object-position:50% 50%"></div>
+      <div class="shot" data-k="3"><img src="assets/img/folleto.jpg" alt="Folleto naranja plegado en acordeón sobre una mesa de madera, con el logo de otrover, un fragmento de Borges en tinta y en braille, y los datos de las lecturas." style="object-position:20% 50%"></div>
+      <div class="shot" data-k="4"><img src="assets/img/baranda.jpg" alt="Baranda naranja con la frase Se oye llover en tinta y en braille, junto al pavimento podotáctil." style="object-position:50% 50%"></div>
+      <div class="shot" data-k="5"><img src="assets/img/banner.jpg" alt="Banner naranja con el itinerario de lecturas a la entrada de la plaza, junto al pavimento podotáctil." style="object-position:45% 55%"></div>
+      <div class="shot" data-k="6" data-f="-1" id="shotE"><img src="assets/img/estructura-aerea.jpg" alt="Vista aérea de la estructura de lecturas: una esfera de cintas naranjas con enredaderas en el centro de la plaza, rodeada por el recorrido podotáctil." style="object-position:50% 45%">
+        <div class="fx fx0" aria-hidden="true" id="eq"></div>
+        <div class="fx fx1" aria-hidden="true" id="aroma"></div>
+        <div class="fx fx2" aria-hidden="true"><div id="dots"></div></div>
+        <span class="hint">Tocá los puntos para recorrer la estructura</span>
+        <div class="hs" id="hs"></div>
+        <div class="hcard" id="hcard" aria-live="polite"></div>
+      </div>
+      <div class="shot" data-k="7"><img src="assets/img/estructura-lectura.jpg" alt="Un grupo sentado en los bancos de la estructura escucha a una narradora que lee en voz alta; arriba, parlantes en las costillas." style="object-position:50% 55%"></div>
+      <div class="shot" data-k="8"><img src="assets/img/estructura-interior.jpg" alt="Interior de la estructura con enredaderas floridas sobre las cintas naranjas y una persona leyendo." style="object-position:55% 50%"></div>
+      <div class="shot" data-k="9"><img src="assets/img/estructura-explorar.jpg" alt="Respaldo curvo de madera y acero naranja de los bancos de la estructura, con arbustos alrededor." style="object-position:50% 50%"></div>
+      <div class="shot" data-k="10"><img src="assets/img/encuentro.jpg" alt="Espacio de encuentro: un círculo naranja con dos bancos curvos sobre el césped, unido al recorrido podotáctil." style="object-position:55% 50%"></div>
+      <div class="shot" data-k="11"><img src="assets/img/app-ancha.jpg" alt="Dos teléfonos con la app otrover: la biblioteca sonora con resultados de búsqueda y el reproductor de El sur, de Borges." style="object-position:100% 50%"></div>
+
+      <div class="cap hide" id="rcap" aria-live="polite"></div>
+
+      <div class="mapw off" id="mapw" aria-hidden="true">
+        <span class="mtag" id="mtag">De la BAC al Parque de la Estación</span>
+        <div class="mclip">
+        <svg class="lc" viewBox="0 0 616 373" preserveAspectRatio="xMidYMid slice">
+          <image href="assets/img/mapa-ciudad.jpg" width="616" height="373"/>
+          <path class="rt" id="rtC" d="M84 270 L68 148 L360 146 C390 143 420 118 450 102"/>
+          <circle class="stp" cx="84" cy="270" r="6"/><circle class="stp sol" cx="360" cy="146" r="6"/><circle class="stp" cx="450" cy="102" r="6"/>
+          <circle class="ring" id="ringC" r="9" cx="84" cy="270"/><circle class="me" id="meC" r="8" cx="84" cy="270"/>
+        </svg>
+        <span class="lb" style="left:16.5%;top:75.5%">Biblioteca Argentina para Ciegos</span>
+        <span class="lb lbp" style="left:67%;top:30%">Parque de la Estación</span>
+        <svg class="lp" viewBox="380 160 1360 820" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="2400" height="957" fill="#fff"/>
+          <image href="assets/img/plaza.jpg" width="2400" height="957"/>
+          <ellipse class="gr" cx="946" cy="270" rx="62" ry="44"/><ellipse class="gr" cx="1148" cy="330" rx="48" ry="32"/><ellipse class="gr" cx="1038" cy="668" rx="52" ry="36"/><ellipse class="gr" cx="1339" cy="664" rx="60" ry="40"/>
+          <path class="rt" id="rtP" d="M600 636 L1160 628 L1157 520 L1157 425 L1148 336"/>
+          <circle class="ring" id="ringP" r="26" cx="600" cy="636"/><circle class="me" id="meP" r="22" cx="600" cy="636"/>
+        </svg>
+        </div>
+      </div>
+    </div>
+    <div class="tnum" id="tline" role="navigation" aria-label="Piezas del sistema">
+      <div class="trk"><i id="tlFill"></i></div>
+      <button data-p="0" aria-label="01 Afiches">01</button><button data-p="1" aria-label="02 Folleto">02</button><button data-p="2" aria-label="03 Baranda con poema">03</button><button data-p="3" aria-label="04 Banner con itinerario">04</button><button data-p="4" aria-label="05 Estructura de lecturas">05</button><button data-p="5" aria-label="06 Espacios de encuentro">06</button><button data-p="6" aria-label="07 Aplicación">07</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FICHA DE PIEZA (pantalla paralela) ============ -->
+<style>
+.det{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.6,0,.2,1),visibility 0s .55s}
+.det.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.6,0,.2,1),visibility 0s}
+.dbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 1px 0 var(--line)}
+.dbar .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.dbar button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;min-height:44px;padding:0 4px;color:var(--ink)}
+.dbar .back{display:flex;align-items:center;gap:8px}
+.dbar .nx{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:14px;color:var(--soft);font-weight:700}
+.dbar .nx button{width:44px;font-size:20px}
+.dhero{position:relative;height:min(78svh,820px);background:var(--k);overflow:hidden}
+.dhero img{width:100%;height:100%;object-fit:cover}
+.dhero .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,9vw,140px);font-weight:800;letter-spacing:-.04em;color:var(--k)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;padding-top:clamp(32px,4vw,52px);align-items:start}
+.dhead .k{font-size:14px;font-weight:700;color:var(--or);display:flex;gap:14px}.dhead .k span+span{color:var(--soft)}
+.dhead h2{margin-top:10px;font-size:clamp(40px,6vw,84px)}
+.dhead p{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:52ch}
+.dsec{margin-top:clamp(28px,3.5vw,44px);padding:0}
+.dsec>h3{font-size:clamp(22px,2.2vw,30px);padding-top:14px;border-top:2px solid var(--ink);margin-bottom:20px}
+.dlink{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--or);color:var(--k);font-weight:700;font-size:16px;padding:14px 22px;border-radius:99px;text-decoration:none;min-height:44px}
+.dlink span{transition:transform .3s}.dlink:hover span{transform:translateX(5px)}
+.dlink.off{background:var(--card);color:var(--soft)}
+.dmat{font-size:clamp(18px,1.6vw,21px);max-width:52ch}
+.dgal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.dgal figure{margin:0;grid-column:span 3}.dgal figure.w{grid-column:1/-1}.dgal figure.t{grid-column:span 2}
+.dgal .im.fit{aspect-ratio:auto;background:none}.dgal .im.fit img{height:auto;object-fit:contain;max-height:80svh;width:auto;max-width:100%;margin:0 auto}
+.dgal .im{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--card);display:grid;place-items:center;border:2px dashed var(--line)}
+.dgal .im.full{border:0}
+.dgal img{width:100%;height:100%;object-fit:cover}
+.dgal .pd{font-size:14px;font-weight:700;color:var(--soft);text-align:center;padding:16px}
+.dgal figcaption{font-size:14px;font-weight:700;color:var(--soft);margin-top:10px}
+.dspec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.dspec div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.dspec dt{font-size:13px;font-weight:700;color:var(--or)}.dspec dd{margin:6px 0 0;font-size:16px}
+.dlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dlist div{background:var(--card);border-radius:6px;padding:20px}
+.dlist b{display:block;font-size:22px;margin-bottom:6px}.dlist p{color:var(--soft);font-size:15px}
+.dnext{margin:clamp(40px,5vw,64px) 0 60px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dnext button{font:inherit;text-align:left;background:var(--card);border:0;border-radius:6px;padding:18px 22px;min-width:min(100%,280px);color:var(--ink);cursor:pointer}
+.dnext button small{display:block;font-size:13px;font-weight:700;color:var(--or)}.dnext button b{font-size:22px}
+.dnext button:hover{background:var(--or);color:var(--k)}.dnext button:hover small{color:var(--k)}
+.dpend{display:inline-block;background:var(--ve);color:var(--k);font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+@media(max-width:760px){.dhead{grid-template-columns:minmax(0,1fr)}.dgal{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.dgal figure{grid-column:1/-1}.dgal figure.t{grid-column:span 2}.dgal figure.t figcaption{font-size:11px}.dspec{grid-template-columns:repeat(2,minmax(0,1fr))}.dlist{grid-template-columns:minmax(0,1fr)}.dhero{height:52svh}}
+</style>
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="detT" tabindex="-1">
+  <div class="dbar"><div class="wrap">
+    <button class="back" id="detClose">← Volver al recorrido</button>
+    <div class="nx"><button id="detPrev" aria-label="Pieza anterior">←</button><span id="detN"></span><button id="detNext" aria-label="Pieza siguiente">→</button></div>
+  </div></div>
+  <div id="detBody"></div>
+</div>
+
+<!-- ============ 06 ANTES: MAPA ANIMADO ============ -->
+<style>
+.mapa{margin-top:48px;background:light-dark(#f3f3f3,#202020);border-radius:4px;overflow:hidden;position:relative}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .blk{fill:light-dark(#dedede,#2c2c2c)}
+.mapa .rail{stroke:light-dark(#c4c4c4,#3a3a3a);stroke-width:2;stroke-dasharray:6 6;fill:none}
+.mapa .park{fill:var(--ve);opacity:.75}
+#ruta{fill:none;stroke:var(--or);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.pin{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center bottom;transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pin.in{opacity:1;transform:none}
+.pin circle{fill:var(--or)}.pin text{font:700 15px Chivo,sans-serif;fill:var(--ink)}.pin .num{fill:var(--k);font-size:13px;text-anchor:middle}
+.mcap{font-size:13px;font-weight:700;color:var(--soft);margin-top:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.fig{margin:0}
+.fig .im{overflow:hidden;aspect-ratio:4/3;border-radius:2px}
+.fig img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fig:hover img{transform:scale(1.05)}
+.fig h3{margin-top:18px}.fig p{color:var(--soft);margin-top:6px;font-size:16px}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.mapa{overflow-x:auto}.mapa svg{width:760px;max-width:none}}
+</style>
+
+
+<!-- ============ 07 DURANTE: SENTIDOS (sticky) ============ -->
+<style>
+#durante{padding-bottom:0}
+.sent{height:300vh;margin-top:56px;position:relative}
+.sent .stk{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sent .ph{position:relative;overflow:hidden;border-bottom:6px solid var(--or)}
+.sent .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s,filter 1.2s}
+.sent[data-s="1"] .ph img{scale:1.08;filter:saturate(1.25)}
+.sent[data-s="2"] .ph img{scale:1.16}
+.fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.sent[data-s="0"] .fx0,.sent[data-s="1"] .fx1,.sent[data-s="2"] .fx2{opacity:1}
+.fx0{display:flex;align-items:center;justify-content:center;gap:7px}
+.fx0 i{width:9px;border-radius:9px;background:var(--or);height:40px;animation:eq 1s ease-in-out infinite alternate;box-shadow:0 0 0 2px #fff6}
+@keyframes eq{to{height:140px}}
+.fx1 i{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;background:var(--ve);opacity:.85;animation:rise 6s linear infinite}
+@keyframes rise{to{transform:translate(40px,-80vh);opacity:0}}
+.fx2{display:grid;place-items:center}
+.fx2 div{display:grid;grid-template-columns:repeat(6,22px);gap:14px 18px;background:#232323cc;padding:28px;border-radius:8px}
+.fx2 i{width:22px;height:22px;border-radius:50%;background:#fff;opacity:.15;animation:dot 2.4s infinite}
+@keyframes dot{20%,60%{opacity:1;background:var(--or)}}
+.hs button{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--or);border:3px solid #fff;padding:0;z-index:2;animation:pr 1.8s ease-out infinite}
+.hs button span{position:absolute;left:38px;top:50%;transform:translateY(-50%);background:#fff;color:#232323;padding:6px 10px;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;transition:.3s;pointer-events:none;border-radius:3px}
+.hs button:hover span,.hs button:focus-visible span,.hs button.on span{opacity:1}.hs button.on{background:#fff;border-color:var(--or)}
+@keyframes pr{from{box-shadow:0 0 0 0 #F2730Acc}to{box-shadow:0 0 0 22px #F2730A00}}
+.hint{position:absolute;left:var(--g);top:18px;z-index:2;background:var(--ve);color:var(--k);font-size:13px;font-weight:700;padding:7px 11px;border-radius:3px}
+.hcard{position:absolute;right:var(--g);bottom:24px;width:min(400px,calc(100% - 2 * var(--g)));background:var(--bg);color:var(--ink);padding:22px 24px 20px;border-radius:4px;opacity:0;transform:translateY(16px);transition:.4s;pointer-events:none;z-index:3;box-shadow:0 20px 50px #0004}
+.hcard.on{opacity:1;transform:none;pointer-events:auto}
+.hcard h4{margin:4px 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}.hcard small{color:var(--or);font-weight:700;font-size:13px}.hcard p{color:var(--soft);font-size:15px}
+.hcard button{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:22px}
+.sense{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:26px var(--g);max-width:var(--w);margin:0 auto;width:100%}
+.sense button{all:unset;cursor:pointer;opacity:.38;transition:opacity .4s;border-top:3px solid transparent;padding-top:12px}
+.sense button.on{opacity:1;border-color:var(--or)}
+.sense h3{font-size:clamp(22px,2.4vw,30px)}.sense p{font-size:15px;color:var(--soft);margin-top:4px}
+@media(max-width:700px){.sense{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:14px}.sense button:not(.on){display:none}}
+</style>
+
+
+<!-- ============ 08 VIDA COTIDIANA ============ -->
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.split .im{overflow:hidden;aspect-ratio:1/1.05;border-radius:2px}
+.split .im img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.grow{height:6px;background:var(--or);margin-top:40px;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.grow.in{width:80%}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<!-- ============ 09 DESPUÉS: APP FUNCIONAL ============ -->
+<style>
+#despues .split{align-items:start}
+.feat{margin-top:40px;display:grid;gap:28px}
+.feat p{color:var(--soft);margin-top:8px}
+.try{margin-top:36px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.try::before{content:"";width:34px;height:2px;background:var(--or)}
+.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:9/19;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px #0006,inset 0 0 0 2px #444;position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;translate:-50%;width:96px;height:26px;border-radius:20px;background:#000;z-index:3}
+.scr{background:#fff;color:#232323;border-radius:36px;height:100%;display:grid;grid-template-rows:minmax(0,1fr) 64px;overflow:hidden;position:relative;border-left:22px solid var(--or)}
+.view{padding:62px 16px 16px;overflow:auto;animation:sl .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes sl{from{opacity:0;transform:translateX(18px)}}
+.view h4{font-size:26px;font-weight:800;margin:0;letter-spacing:-.03em;line-height:1.05}
+.view h4 span{color:var(--or)}
+.view .sub{font-size:13px;margin:6px 0 16px;color:#444}
+.ab{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--or);border-left:0;border-radius:0 24px 24px 0;padding:12px 14px;margin:0 0 10px -16px;width:calc(100% + 16px);font-size:14px;font-weight:700;min-height:44px;transition:background .2s}
+.ab:hover{background:#fff1e6}
+.ab small{display:block;font-weight:400;color:#555;font-size:12px}
+.tab{background:#111;display:grid;grid-template-columns:repeat(4,1fr);margin-left:-22px}
+.tab button{background:none;border:0;color:#fff;display:grid;place-items:center;min-height:44px;opacity:.6}
+.tab button.on{opacity:1;color:var(--or)}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.prog{height:10px;border:2px solid #232323;border-radius:9px;margin:10px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .4s linear}
+.eq2{display:flex;gap:3px;height:18px;align-items:end;margin:6px 0 12px}
+.eq2 i{width:4px;background:var(--or);height:4px}
+.eq2.on i{animation:eq3 .7s ease-in-out infinite alternate}
+@keyframes eq3{to{height:18px}}
+.toast{position:absolute;left:12px;right:12px;bottom:76px;background:#232323;color:#fff;font-size:13px;padding:10px 12px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.smp{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+
+
+<!-- ============ 11 IDENTIDAD ============ -->
+<style>
+.idt{margin-top:20px}
+.big{display:inline-block;white-space:nowrap;font-size:clamp(64px,17vw,250px);font-weight:800;letter-spacing:-.05em;line-height:.95;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:default}
+.big:hover{transform:scale(1.08)}
+.big span{color:var(--or)}
+.idt .lede{margin-top:28px}
+.typ{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--line);margin-top:56px;padding-top:28px;align-items:end}
+.typ .aa{font-size:clamp(60px,10vw,128px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.typ ul{list-style:none;margin:0;padding:0;font-size:22px}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
+.sw button{all:unset;cursor:pointer;display:block}
+.sw button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.sw i{display:block;aspect-ratio:1.2;border-radius:2px;transition:transform .4s;border:1px solid var(--line)}
+.sw button:hover i{transform:translateY(-8px)}
+.sw b{display:block;margin-top:10px;font-size:15px}.sw small{font-size:13px;color:var(--soft)}
+.duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+@media(max-width:800px){.typ{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="identidad">
+  <div class="wrap">
+    <span class="lab rv">06 / Identidad visual</span>
+    <div class="idt">
+      <p class="big rv" aria-label="otrover"><span>otro</span>ver</p>
+      <p class="lede rv d1">La línea naranja funciona como un recurso de continuidad que conecta la ciudad, el espacio físico y las piezas de comunicación.</p>
+    </div>
+    <div class="typ rv">
+      <div><span class="lab">Logotipo / Lexend Deca</span><p class="aa lx">Aa Bb Cc</p></div>
+      <ul><li class="lx" style="font-size:22px">Medium</li></ul>
+    </div>
+    <div class="typ rv" style="margin-top:28px">
+      <div><span class="lab">Tipografía / Chivo</span><p class="aa">Aa Bb Cc</p></div>
+      <ul><li>Regular</li><li style="font-style:italic;font-weight:500">Medium Italic</li><li style="font-weight:700">Bold</li></ul>
+    </div>
+    <div class="sw" id="sw"></div>
+  </div>
+</section>
+
+<!-- ============ 13 EVALUACIÓN ============ -->
+<style>
+.ev{margin-top:48px;border-top:1px solid var(--line)}
+.ev details{border-bottom:1px solid var(--line)}
+.ev summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;padding:26px 0;font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;min-height:44px}
+.ev summary::-webkit-details-marker{display:none}
+.ev summary::after{content:"+";justify-self:end;font-weight:400;color:var(--or);transition:transform .3s}
+.ev details[open] summary::after{transform:rotate(45deg)}
+.ev summary:hover{color:var(--or)}
+.ev details p{padding:0 0 30px;max-width:64ch;color:var(--soft);animation:sl .4s}
+</style>
+<section id="evaluacion">
+  <div class="wrap">
+    <span class="lab rv">07 / Evaluación de la propuesta</span>
+    <h2 class="rv">Diseñar para que<br>el encuentro suceda.</h2>
+    <p class="lede rv d1">El valor del proyecto no se mide únicamente por la existencia de un espacio accesible, sino por su capacidad de favorecer experiencias compartidas.</p>
+    <div class="ev rv">
+      <details open><summary>Eficacia</summary><p>El sistema de piezas favorece la autonomía, la accesibilidad y la participación de las personas ciegas. La multisensorialidad amplía las formas de experimentar la lectura, generando nuevas oportunidades de encuentro en el espacio público.</p></details>
+      <details><summary>Factibilidad</summary><p>La propuesta espacial utiliza materiales estándar, como las placas de metal. Además, para facilitar la instalación del suelo podotáctil lo hicimos en baldosas independientes y de un tamaño estándar.</p></details>
+      <details><summary>Viabilidad</summary><p>La propuesta aprovecha el contexto urbano existente para vincularse con instituciones culturales. Además, las piezas diseñadas son fáciles de producir.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 DECISIONES / REFLEXIÓN ============ -->
+<style>
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:48px}
+.dec article{border-top:2px solid var(--ink);padding:24px 0 44px}
+.dec .de{font-size:14px;font-weight:700;color:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dec .de s{text-decoration-color:var(--or);text-decoration-thickness:3px}
+.dec .de b{color:var(--or)}
+.dec h3{font-size:clamp(22px,2.4vw,28px);margin:12px 0 12px}
+.dec p{color:var(--soft)}
+.draft{display:inline-block;margin-top:22px;background:var(--ve);color:var(--k);font-size:13px;font-weight:700;padding:6px 10px;border-radius:4px}
+@media(max-width:800px){.dec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="decisiones">
+  <div class="wrap">
+    <span class="lab rv">08 / Reflexión sobre el proceso</span>
+    <h2 class="rv">Las decisiones<br>que nos trajeron hasta acá.</h2>
+    <div class="dec">
+      <article class="rv"><h3>Del acceso al encuentro.</h3><p>La investigación mostró que las barreras más fuertes son actitudinales. Por eso dejamos de pensar la accesibilidad como una adaptación para un grupo y la pensamos como una experiencia que reúne a personas ciegas y videntes en igualdad de condiciones.</p></article>
+      <article class="rv d1"><h3>Un hilo que se sigue con todo el cuerpo.</h3><p>Elegimos una sola línea naranja como recurso de identidad y de orientación. Su formato va cambiando dependiendo de las necesidades y soportes. Une la ciudad, el espacio y la comunicación en un mismo gesto.</p></article>
+      <article class="rv"><h3>La voz como formato común.</h3><p>La lectura en voz alta, con un narrador y grupos de 15 a 20 personas, pone a todos frente al mismo relato. Nos parecía importante que la lectura fuera en vivo: una persona leyéndole a otras genera una conexión que una grabación no logra. El sonido, el aroma y el tacto suman capas sin jerarquizar un sentido sobre otro.</p></article>
+      <article class="rv d1"><h3>Una experiencia que no termina en la función.</h3><p>Las lecturas son el centro de la propuesta. Pero los espacios de encuentro, la app y el itinerario invitan a que las personas sigan conectando a través de la literatura más allá de cada función.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 RECURSOS ============ -->
+<style>
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.res a{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:14px 14px 20px;min-height:200px;background:var(--card);text-decoration:none;border-radius:4px;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
+.res a::before{content:"";position:absolute;inset:0;background:var(--or);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.res a:hover::before,.res a:focus-visible::before{transform:none}
+.res a:hover{color:var(--k)}
+.res .th{aspect-ratio:4/3;border-radius:3px;overflow:hidden;display:grid;place-items:center;color:var(--k)}
+.res .th img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.res a:hover .th img{transform:scale(1.08)}
+.res .th b{font-size:clamp(34px,4vw,56px);font-weight:800;letter-spacing:-.04em;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.res a:hover .th b{transform:scale(1.1)}
+.res h3,.res p,.res .go{padding-inline:6px}
+.res a:hover p{color:var(--k)}
+.res h3{font-size:24px}
+.res p{font-size:15px;color:var(--soft)}
+.res .go{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.res .go span{font-size:24px;transition:transform .3s}
+.res a:hover .go span{transform:translateX(6px) rotate(-45deg)}
+
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="recursos">
+  <div class="wrap">
+    <span class="lab rv">09 / Otras piezas</span>
+    <h2 class="rv">Otras piezas<br>del proyecto.</h2>
+    <p class="lede rv d1">La aplicación, la bitácora del proceso y el panel del proyecto.</p>
+    <div class="res" id="res"></div>
+  </div>
+</section>
+
+<!-- ============ VISOR DEL PANEL ============ -->
+<style>
+.pv{position:fixed;inset:0;z-index:90;background:#111;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.pv.open{opacity:1;visibility:visible;transition:opacity .4s}
+.pv .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--g);background:#111e;color:#fff}
+.pv .bar button{font:inherit;font-weight:700;font-size:15px;color:#fff;background:none;border:2px solid #fff;border-radius:99px;min-height:44px;padding:0 18px}
+.pv .bar span{font-size:14px;font-weight:700;opacity:.8}
+.pv img{display:block;width:min(100%,1400px);height:auto;margin:0 auto 40px;cursor:zoom-in}
+.pv.zoom img{width:auto;max-width:none;cursor:zoom-out}
+</style>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Panel del proyecto">
+  <div class="bar"><button type="button" id="pvClose">← Volver</button><span>Panel · tocá la imagen para ampliar</span></div>
+  <img id="pvImg" alt="Panel del proyecto otrover: problema, oportunidad, propuesta y las piezas del sistema antes, durante y después de la experiencia.">
+</div>
+
+<!-- ============ CIERRE ============ -->
+<style>
+#cierre{background:var(--or);color:var(--k);min-height:100svh;display:flex;padding:calc(64px + 8vh) 0 32px}
+#cierre .wrap{width:100%;display:flex;flex-direction:column}
+#cierre .lab{color:var(--k);opacity:.75}
+#cierre blockquote{margin:auto 0;padding:6vh 0;font-size:clamp(40px,6.2vw,104px);font-weight:800;line-height:1.02;letter-spacing:-.035em;max-width:none}
+#cierre blockquote span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .6s,transform .6s}
+#cierre.in blockquote span{opacity:1;transform:none}
+footer{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid #20212166;margin-top:0;padding-top:28px}
+footer .logo{font-size:clamp(28px,3vw,40px)}
+footer .cred{display:grid;gap:4px}footer .cred b{font-size:15px;font-weight:700}
+footer .logo span{color:#fff}
+footer p{font-size:13px;font-weight:700}
+footer a.up{font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--k)}
+</style>
+<section id="cierre">
+  <div class="wrap">
+    <blockquote id="bq">Otra manera de percibir. Otro modo de leer. Otro ver.</blockquote>
+    <footer>
+      <a class="logo" href="#top"><span>otro</span>ver</a>
+      <div class="cred"><b>Melina Mancusi · Marco Antonio Scavuzzo</b><p>Lab VIII / Diseño UTDT · 2026</p></div>
+      <a class="up" href="#top">Volver arriba ↑</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+{
+/* ================= CONFIGURACIÓN: editá acá tus links ================= */
+const VIDEO_URL = "https://www.youtube.com/watch?v=vyGI_RvQvs0"; // ej: "https://youtu.be/xxxx" o "https://vimeo.com/xxxx"
+const RECURSOS = [
+  {h:"Aplicación", d:"Prototipo navegable de la app otrover.", url:"https://melinamancusi.github.io/Otro-Ver/", img:"assets/img/app-mockup.jpg"},
+  {h:"Bitácora",   d:"El registro del proceso de diseño.",     url:"https://drive.google.com/file/d/1Z-D5nsJFM4AomlTeauxlP2_i1sxyzqyH/view", img:"assets/img/bitacora-portada.jpg"},
+  {h:"Panel",      d:"La pieza de comunicación que presenta el proyecto completo.", view:"assets/img/panel.jpg", img:"assets/img/panel-portada.jpg"}
+];
+/* Fichas de cada pieza: completá imágenes (src), planos y especificaciones.
+   Cada figura sin src se muestra como un espacio "pendiente". */
+const FICHAS = [
+  {n:"Afiches", w:"En la ciudad", img:"assets/img/afiche-calle.jpg", gt:"Sistema de afiches",
+   d:"Los afiches invitan a conocer la propuesta desde la calle. El sistema tiene tres afiches: uno presenta la experiencia, otro anuncia cada ciclo de lecturas y otro cada lectura en particular. Todos llevan sus textos también en braille.",
+   figs:[{src:"assets/img/afiches-sistema.jpg",alt:"Afiche experiencia, afiche ciclo y afiche lectura con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}],
+   mat:"Papel texturizado con texto en braille y en tinta."},
+  {n:"Folleto", w:"En la BAC", img:"assets/img/folleto.jpg", gt:"Especificaciones",
+   d:"En la Biblioteca Argentina para Ciegos, el folleto presenta la experiencia y marca el camino hasta el parque. Se despliega en acordeón: un fragmento de El hacedor, de Borges, recorre sus paneles en tinta y en braille, y cierra con el lugar y los días de las lecturas.",
+   figs:[{src:"assets/img/folleto-medidas.jpg",alt:"Folleto desplegado con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}],
+   mat:"Papel texturizado con texto en braille y en tinta."},
+  {n:"Baranda con poema", w:"En el recorrido", img:"assets/img/baranda.jpg", gt:"Especificaciones",
+   d:"Una baranda con un poema en tinta y en braille acompaña el camino, mientras el pavimento podotáctil guía cada paso desde la BAC hasta el parque. Sobre la cinta se lee un fragmento de Mirar la lluvia, de Eduardo Mileo.",
+   figs:[{src:"assets/img/baranda-general.jpg",alt:"La baranda completa junto al pavimento podotáctil del recorrido",cls:"w",fit:1},
+         {src:"assets/img/baranda-planos.jpg",alt:"Vista y planta de la baranda con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}],
+   mat:"Acero curvado y pintado con polvo de poliéster naranja al horno."},
+  {n:"Banner con itinerario", w:"Llegada a la plaza", img:"assets/img/banner.jpg",
+   d:"Al llegar a la plaza, el banner informa las lecturas programadas de cada semana del ciclo, en tinta y en braille, e invita a volver. Es una cinta de acero que nace del pavimento podotáctil y se eleva para sostener el itinerario.",
+   secs:[{t:"Detalles",figs:[{src:"assets/img/banner-detalle-1.jpg",alt:"El banner visto desde arriba, con el itinerario de la semana"},{src:"assets/img/banner-detalle-2.jpg",alt:"Detalle de los bordes que sostienen la lámina del itinerario"}]},
+         {t:"Especificaciones",figs:[{src:"assets/img/banner-planos.jpg",alt:"Vista con detalle y planta del banner con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}]}],
+   mat:"Acero curvado y pintado con polvo de poliéster naranja al horno. Banner hecho con lona de PVC con perfil de keder."},
+  {n:"Estructura de lecturas", w:"Centro de la plaza", img:"assets/img/estructura-aerea.jpg",
+   d:"Una estructura abierta a la comunidad reúne a grupos de 15 a 20 personas alrededor de un narrador que lee en voz alta. Cintas metálicas montadas sobre costillas estructurales forman una envolvente con enredaderas, parlantes integrados y bancos que rodean el centro.",
+   senses:[["Escuchar","La voz y los paisajes sonoros acompañan el relato."],["Percibir","Los aromas enriquecen la atmósfera, y su sectorización ayuda a las personas ciegas a orientarse."],["Explorar","Los estímulos táctiles amplían las formas de participar."]],
+   secs:[{t:"Detalles",figs:[{src:"assets/img/estructura-lectura.jpg",alt:"Un grupo escucha una lectura en voz alta dentro de la estructura",cls:"w",fit:1},{src:"assets/img/estructura-interior.jpg",alt:"Interior de la estructura con enredaderas floridas"},{src:"assets/img/estructura-detalle.jpg",alt:"Detalle de una cinta con enredadera y de los bancos"}]},
+         {t:"Mobiliario",figs:[{src:"assets/img/banco-frente.jpg",alt:"Banco curvo naranja con respaldo, visto de frente",cls:"w",fit:1},{src:"assets/img/banco-madera.jpg",alt:"Banco con respaldo de madera curvada"},{src:"assets/img/banco-respaldo.jpg",alt:"Detalle del respaldo del banco"},{src:"assets/img/banco-planos-1.jpg",alt:"Vista, corte, planta y ubicación del primer banco",cap:"Medidas en centímetros",cls:"w",fit:1},{src:"assets/img/banco-planos-2.jpg",alt:"Vista, corte, planta y ubicación del segundo banco",cap:"Medidas en centímetros",cls:"w",fit:1}]},
+         {t:"Especificaciones",figs:[{src:"assets/img/estructura-planos.jpg",alt:"Vistas, planta y costilla generatriz de la estructura con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}]}],
+   mat:["Estructura: acero curvado y pintado con polvo de poliéster naranja al horno, sobre vigas de acero.","Bancos: el mismo acero pintado, con madera."]},
+  {n:"Espacios de encuentro", w:"En la plaza", img:"assets/img/encuentro.jpg", gt:"Especificaciones",
+   d:"Pequeños espacios distribuidos en la plaza para detenerse, conversar o leer, incluso cuando no hay una función programada. Cada uno es un círculo naranja conectado al recorrido podotáctil, con bancos curvos. Hay dos tamaños: con dos bancos o con uno.",
+   figs:[{src:"assets/img/encuentro-planos.jpg",alt:"Planta de los dos tamaños de espacio de encuentro con sus medidas",cap:"Medidas en centímetros",cls:"w",fit:1}],
+   mat:"Acero curvado y pintado con polvo de poliéster naranja al horno."},
+  {n:"Aplicación", w:"Después", img:"assets/img/app.jpg",
+   d:"La experiencia continúa fuera del parque. La app da acceso al itinerario de funciones, permite guardarlas y escuchar audiolibros en la biblioteca sonora, con transcripción del texto. Incluye ajustes de tamaño de texto y alto contraste, y funciona con VoiceOver y TalkBack.",
+   secs:[{t:"Detalles",figs:[{src:"assets/img/app-pantallas.jpg",alt:"Pantallas de la app: inicio, ajustes de lectura, itinerario, funciones del día, detalle de una función, biblioteca sonora, búsqueda, detalle de un audiolibro, reproductor, transcripción y guardados",cls:"w",fit:1}],link:"proto"}]}
+];
+/* ===================================================================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Video */
+const vl=$('#vidLink');
+function vidEmbed(u){let m;
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/))return{f:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0'};
+  if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/))return{f:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(m[2]?'&h='+m[2]:'')};
+  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return{f:'https://drive.google.com/file/d/'+m[1]+'/preview'};
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return{v:u};return null}
+if(VIDEO_URL){$('#vidPend').remove();const E=vidEmbed(VIDEO_URL);
+  if(!E){vl.href=VIDEO_URL;vl.target="_blank";vl.rel="noopener"}
+  else vl.addEventListener('click',e=>{e.preventDefault();let el;
+    if(E.f){el=document.createElement('iframe');el.src=E.f;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';el.title='Video del proyecto'}
+    else{el=document.createElement('video');el.src=E.v;el.controls=true;el.autoplay=true;el.playsInline=true}
+    el.className='vfr';vl.replaceWith(Object.assign(document.createElement('div'),{className:'vid vplay',id:'vidLink'}));$('#vidLink').appendChild(el)})}
+else vl.addEventListener('click',e=>e.preventDefault());
+
+/* Recursos */
+$('#res').innerHTML=RECURSOS.map(r=>`<a href="${r.url?esc(r.url):'#'}" ${r.url?'target="_blank" rel="noopener"':r.view?`data-view="${esc(r.view)}"`:'data-p="1"'}><div class="th" style="background:${r.c||'var(--k)'}">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy">`:`<b>${esc(r.w)}</b>`}</div><div><h3>${esc(r.h)}</h3><p style="margin-top:6px">${esc(r.d)}</p></div><span class="go">${r.url?'Abrir':r.view?'Ver en grande':'<span class="pend" style="font-size:12px">Pendiente de vincular</span>'}<span>→</span></span></a>`).join('');
+$$('#res a[data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel(a.dataset.view)}));
+$$('#res a[data-p]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+/* Braille que se escribe */
+const BR="⠕⠞⠗⠕ ⠧⠑⠗"; const brl=$('#brl');
+if(RM)brl.textContent=BR;else{let i=0;setTimeout(function t(){brl.textContent=BR.slice(0,++i);if(i<BR.length)setTimeout(t,160)},900)}
+
+/* Pregunta: palabra por palabra */
+const pq=$('#preg'); pq.innerHTML=pq.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
+const pw=$$('#preg span');
+
+/* Reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.rv-w').forEach(el=>io.observe(el));
+
+/* Gráfico de investigación: preparar flechas */
+$$('#dg .ar').forEach(a=>{const L=a.getTotalLength(),e=a.getPointAtLength(L),b=a.getPointAtLength(L-2),ang=Math.atan2(e.y-b.y,e.x-b.x),k=18,w=.55;
+  a.style.strokeDasharray=L;a.style.strokeDashoffset=L;
+  const h=document.createElementNS('http://www.w3.org/2000/svg','path');h.setAttribute('class','hd');
+  h.setAttribute('d',`M${e.x-k*Math.cos(ang-w)} ${e.y-k*Math.sin(ang-w)}L${e.x} ${e.y}L${e.x-k*Math.cos(ang+w)} ${e.y-k*Math.sin(ang+w)}`);a.after(h)});
+
+const scns=$$('.scn');
+
+/* Puntos sobre la estructura */
+const HS=[{x:.63,y:.2,t:"Cintas metálicas",m:"Estructura",d:"Cintas metálicas y costillas estructurales forman una envolvente abierta a la comunidad."},
+ {x:.53,y:.47,t:"Centro de lectura",m:"Escuchar",d:"Un narrador lee en voz alta para grupos de 15 a 20 personas, sentados en bancos que rodean el centro."},
+ {x:.69,y:.48,t:"Vegetación y aromas",m:"Percibir",d:"Enredaderas sobre las cintas y plantas aromáticas alrededor enriquecen la atmósfera del relato. La sectorización de aromas ayuda a las personas ciegas a orientarse."},
+ {x:.24,y:.47,t:"Hilo naranja táctil",m:"Explorar",d:"El pavimento podotáctil llega hasta la estructura desde los cuatro lados de la plaza."}];
+const hs=$('#hs'),hc=$('#hcard'),sImg=$('#shotE>img');
+hs.innerHTML=HS.map((h,i)=>`<button data-i="${i}" aria-label="${h.t}"><span>${h.t}</span></button>`).join('');
+function placeHS(){const box=sImg.parentElement,W=box.clientWidth,H=box.clientHeight,iw=sImg.naturalWidth||1306,ih=sImg.naturalHeight||804,k=Math.max(W/iw,H/ih),ox=(W-iw*k)*((parseFloat(getComputedStyle(sImg).objectPosition)||50)/100),oy=(H-ih*k)/2;
+ $$('button',hs).forEach((b,i)=>{b.style.left=ox+HS[i].x*iw*k+'px';b.style.top=oy+HS[i].y*ih*k+'px'})}
+sImg.addEventListener('load',placeHS);new ResizeObserver(placeHS).observe(sImg.parentElement);placeHS();
+hs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=HS[+b.dataset.i];$$('button',hs).forEach(x=>x.classList.toggle('on',x===b));
+ hc.innerHTML=`<button aria-label="Cerrar">×</button><small>${h.m}</small><h4>${h.t}</h4><p>${h.d}</p>`;hc.classList.add('on');$('button',hc).onclick=()=>{hc.classList.remove('on');$$('button',hs).forEach(x=>x.classList.remove('on'))}});
+
+
+/* Contadores */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.c;if(RM){e.target.textContent=n;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+$$('[data-c]').forEach(el=>cio.observe(el));
+
+/* ===== Fichas de piezas ===== */
+const det=$('#det'),detBody=$('#detBody');let detI=0,detFrom=null;
+function protoLink(){const u=(RECURSOS.find(x=>/app|aplic/i.test(x.h))||{}).url;return u?`<a class="dlink" href="${esc(u)}" target="_blank" rel="noopener">Abrir el prototipo funcional <span>→</span></a>`:`<span class="dlink off">Abrir el prototipo funcional <span class="dpend">Pendiente de vincular</span></span>`}
+function renderDet(i){const f=FICHAS[i];detI=i;$('#detN').textContent=`0${i+1} / 07`;
+  const fig=g=>`<figure class="${g.cls||''}"><div class="im${g.src?' full':''}${g.fit?' fit':''}"${g.ar?` style="aspect-ratio:${g.ar}"`:''}>${g.src?`<img src="${esc(g.src)}" alt="${esc(g.alt||g.cap||'')}" loading="lazy">`:`<span class="pd">${esc(g.cap)}<br>Imagen pendiente</span>`}</div>${g.cap?`<figcaption>${esc(g.cap)}</figcaption>`:''}</figure>`;
+  const pv=FICHAS[(i+6)%7],nx=FICHAS[(i+1)%7];
+  detBody.innerHTML=`<div class="dhero">${f.img?`<img src="${esc(f.img)}" alt="${esc(f.n)}">`:`<div class="ph" style="background:var(--or)">${esc(f.n)}</div>`}</div>
+  <div class="wrap">
+    <div class="dhead"><div><p class="k"><span>0${i+1} / 07</span><span>${esc(f.w)}</span></p><h2 id="detT">${esc(f.n)}</h2></div><p>${esc(f.d)}</p></div>
+    ${f.senses?`<section class="dsec"><h3>Una historia, múltiples sentidos</h3><div class="dlist">${f.senses.map(x=>`<div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')}</div></section>`:''}
+    ${(f.secs||[{t:f.gt||"Imágenes, planos y cortes",figs:f.figs}]).map(sc=>`<section class="dsec"><h3>${esc(sc.t)}</h3><div class="dgal">${sc.figs.map(fig).join('')}</div>${sc.link?protoLink():''}</section>`).join('')}
+    ${f.mat?`<section class="dsec"><h3>Materiales</h3>${[].concat(f.mat).map(m=>`<p class="dmat">${esc(m)}</p>`).join('')}</section>`:!f.spec?'':`<section class="dsec"><h3>Especificaciones</h3><dl class="dspec">${f.spec.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${x[1]?esc(x[1]):'<span class="dpend" style="margin:0">Pendiente</span>'}</dd></div>`).join('')}</dl></section>`}
+    <div class="dnext"><button data-go="${(i+6)%7}"><small>← Pieza anterior</small><b>${esc(pv.n)}</b></button><button data-go="${(i+1)%7}" style="text-align:right"><small>Pieza siguiente →</small><b>${esc(nx.n)}</b></button></div>
+  </div>`;det.scrollTop=0}
+function openDet(i){detFrom=document.activeElement;renderDet(i);det.classList.add('open');document.documentElement.style.overflow='hidden';setTimeout(()=>$('#detClose').focus(),60)}
+function closeDet(){det.classList.remove('open');document.documentElement.style.overflow='';if(detFrom&&detFrom.focus)detFrom.focus({preventScroll:true})}
+$('#detClose').addEventListener('click',closeDet);
+$('#detPrev').addEventListener('click',()=>renderDet((detI+6)%7));$('#detNext').addEventListener('click',()=>renderDet((detI+1)%7));
+detBody.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)renderDet(+b.dataset.go)});
+addEventListener('keydown',e=>{if(!det.classList.contains('open'))return;if(e.key==='Escape')closeDet();if(e.key==='ArrowRight')renderDet((detI+1)%7);if(e.key==='ArrowLeft')renderDet((detI+6)%7)});
+
+/* ===== Recorrido: mapa + primera persona ===== */
+const RN=12,PIECE=[-1,-1,0,1,2,3,4,4,4,4,5,6];
+const REC=[null,null,
+ {n:"Afiches",w:"En la ciudad",d:"La comunicación invita a conocer la propuesta desde la calle. Todavía no empezó el recorrido."},
+ {n:"Folleto",w:"En la BAC",d:"En la Biblioteca Argentina para Ciegos, el folleto presenta la experiencia y marca el camino hasta el parque."},
+ {n:"Baranda con poema",w:"En el recorrido",d:"Una baranda con un poema en texto y en braille acompaña el camino, mientras el pavimento podotáctil guía cada paso."},
+ {n:"Banner con itinerario",w:"Llegada a la plaza",d:"Al llegar, el banner informa las lecturas programadas e invita a volver."},
+ {n:"Estructura de lecturas",w:"Centro de la plaza",d:"Una estructura abierta a la comunidad reúne a grupos de 15 a 20 personas alrededor de un narrador que lee en voz alta."},
+ {n:"Escuchar",w:"Estructura de lecturas",d:"La voz y los paisajes sonoros acompañan el relato."},
+ {n:"Percibir",w:"Estructura de lecturas",d:"Los aromas enriquecen la atmósfera."},
+ {n:"Explorar",w:"Estructura de lecturas",d:"Los estímulos táctiles amplían las formas de participar."},
+ {n:"Espacios de encuentro",w:"En la plaza",d:"Pequeños espacios distribuidos en la plaza para detenerse, conversar o leer, incluso cuando no hay función."},
+ {n:"Aplicación",w:"Después",d:"La experiencia continúa fuera del parque: itinerario, funciones guardadas y una biblioteca sonora con audiolibros."}];
+const recS=$('#recorrido'),rFrame=$('#frame'),shots=$$('.shot',rFrame),rcap=$('#rcap'),mapw=$('#mapw'),mtag=$('#mtag'),shotE=$('#shotE');
+const rtC=$('#rtC'),rtP=$('#rtP'),meC=$('#meC'),meP=$('#meP'),ringC=$('#ringC'),ringP=$('#ringP');
+const tlB=$$('#tline button'),tlFill=$('#tlFill');
+rcap.innerHTML=REC.map((d,i)=>d?`<div class="ci" data-i="${i}"><div class="k"><span>0${PIECE[i]+1} / 07</span><span>${d.w}</span></div><h3>${d.n}</h3><p>${d.d}</p><button class="more" data-p="${PIECE[i]}">Ver detalles de la pieza <i>→</i></button></div>`:'').join('');
+rcap.addEventListener('click',e=>{const c=e.target.closest('.ci.cur');if(c)openDet(+$('.more',c).dataset.p)});const capI=$$('.ci',rcap);
+const mk=(d)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);return p.getTotalLength()};
+const LC=rtC.getTotalLength(),LC1=mk("M84 270 L68 148 L360 146"),LP=rtP.getTotalLength(),LP1=mk("M600 636 L1160 628 L1157 520");
+rtC.style.strokeDasharray=LC;rtP.style.strokeDasharray=LP;
+let recSt=-2;
+const recTo=k=>{const top=scrollY+recS.getBoundingClientRect().top,span=recS.offsetHeight-innerHeight;scrollTo({top:top+span*(k+.62)/RN,behavior:RM?'auto':'smooth'})};
+tlB.forEach(b=>b.addEventListener('click',()=>recTo(PIECE.indexOf(+b.dataset.p))));
+function setDot(path,L,me,ring,len){const pt=path.getPointAtLength(Math.max(0,Math.min(L,len)));me.setAttribute('cx',pt.x);me.setAttribute('cy',pt.y);ring.setAttribute('cx',pt.x);ring.setAttribute('cy',pt.y);path.style.strokeDashoffset=L-len}
+const grs=$$('.gr',mapw);let lastC=-1,lastQ=-1;
+function recUpd(H){
+  const r=recS.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const n=RN,p=Math.min(1,Math.max(0,-r.top/(recS.offsetHeight-H))),st=Math.min(n-1,Math.floor(p*n)),fr=p*n-st,e=x=>Math.min(1,Math.max(0,x));
+  recS.classList.toggle('go',st>=1);recS.classList.toggle('tlon',st>=2);
+  shots.forEach(s=>{const c=s.dataset.k.split(' ').map(Number).includes(st);s.classList.toggle('cur',c);if(c&&!RM&&s!==shotE){const t=s.querySelector(':scope>img');if(t)t.style.setProperty('--z',(1+.1*fr).toFixed(3))}});
+  shotE.dataset.f=st>=7&&st<=9?st-7:-1;
+  mapw.classList.toggle('off',st<1||st>=11);mapw.classList.toggle('lg',st===1);
+  const pz=st>5||(st===5&&fr>.3);mapw.classList.toggle('pz',pz);
+  mtag.textContent=pz?'Parque de la Estación':'De la BAC al Parque de la Estación';
+  let c=0;if(st===4)c=LC1*e(fr/.55);if(st===5)c=LC1+(LC-LC1)*e(fr/.3);if(st>5)c=LC;
+  if(c!==lastC){lastC=c;setDot(rtC,LC,meC,ringC,c)}meC.style.opacity=ringC.style.opacity=st>=3?1:0;
+  let q=0;if(st===6)q=LP1*e(fr/.55);if(st>=7&&st<=9)q=LP1;if(st===10)q=LP1+(LP-LP1)*e(fr/.55);if(st>10)q=LP;
+  if(q!==lastQ){lastQ=q;setDot(rtP,LP,meP,ringP,q)}
+  grs.forEach(g=>g.classList.toggle('on',st===10));
+  const pc=PIECE[st];
+  tlB.forEach((b,i)=>{b.classList.toggle('cur',i===pc);b.classList.toggle('past',i<pc);if(i===pc)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  tlFill.style.width=Math.max(0,pc)/6*100+'%';recS.classList.toggle('noap',st>=11);
+  if(st!==recSt){recSt=st;rcap.classList.toggle('hide',!REC[st]);capI.forEach(c=>c.classList.toggle('cur',+c.dataset.i===st))}
+}
+
+/* Sentidos: efectos */
+$('#eq').innerHTML=Array.from({length:14},(_,i)=>`<i style="animation-delay:${(i*.13)%1}s;animation-duration:${.6+(i%4)*.18}s"></i>`).join('');
+$('#aroma').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*47)%100}%;animation-delay:${(i*.37)%6}s;width:${8+i%4*5}px;height:${8+i%4*5}px"></i>`).join('');
+$('#dots').innerHTML=Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*.29)%2.4}s"></i>`).join('');
+
+/* Scroll loop */
+const hilo=$('#hilo i'),tip=$('#hilo b'),nav=$('#nav'),hero=$('#heroImg'),pr=$('#pregunta'),vid=$('#vidLink'),vbox=vid.parentElement;
+const navA=$$('nav ul a'),secs=navA.map(a=>$(a.getAttribute('href')));
+const scnD=scns.map(sc=>({sc,n:+sc.dataset.steps,els:$$('[data-s]',sc).map(el=>({el,s:+el.dataset.s,bl:$$('.bl',el)})),last:-9}));
+let tick=false,lastK=-1;
+function frame(){
+  tick=false;const H=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-H,p=max>0?y/max:0;
+  hilo.style.transform=`scaleY(${p.toFixed(4)})`;tip.style.transform=`translateY(${(p*H-7).toFixed(1)}px)`;
+  const ovr=y<H*.85;nav.classList.toggle('over',ovr);nav.classList.toggle('on',!ovr);
+  if(!RM&&y<H*1.2)hero.style.transform=`translate3d(0,${(y*.25).toFixed(1)}px,0)`;
+  {const r=pr.getBoundingClientRect();if(r.bottom>0&&r.top<H){const q=Math.min(1,Math.max(0,-r.top/(r.height-H)*1.15)),k=Math.round(q*pw.length);if(k!==lastK){lastK=k;pw.forEach((w,i)=>w.classList.toggle('lit',i<k))}}}
+  recUpd(H);
+  {const b=vbox.getBoundingClientRect();if(b.bottom>0&&b.top<H*1.2){const q=Math.min(1,Math.max(0,(H-b.top)/(H*.75)));vbox.style.setProperty('--vs',RM?1:(.78+.22*q).toFixed(3))}}
+  scnD.forEach(d=>{const r=d.sc.getBoundingClientRect();if(r.bottom<0||r.top>H)return;const tot=d.sc.offsetHeight-H,pp=Math.min(1,Math.max(0,-r.top/tot)),st=r.top>H*.6?-1:Math.min(d.n-1,Math.floor(pp*d.n)),fr=pp*d.n-Math.max(st,0);
+    if(st!==d.last){d.last=st;d.els.forEach(o=>{o.el.classList.toggle('on',st>=o.s);o.el.classList.toggle('cur',st===o.s)})}
+    d.els.forEach(o=>o.bl.forEach(b=>{b.style.filter=RM?'none':`blur(${(st>o.s?0:st===o.s?6*(1-Math.min(1,fr*1.8)):6).toFixed(1)}px)`}))});
+  let act=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<H*.4)act=i});navA.forEach((a,i)=>a.classList.toggle('act',i===act));
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+
+/* Paradas: solo hacia adelante en la dirección del scroll, para no "rebotar" */
+function snapTargets(){const T=[0],H=innerHeight,Y=scrollY;
+  const add=(el,fr)=>{if(!el)return;const top=el.getBoundingClientRect().top+Y,span=el.offsetHeight-H;if(span>10)fr.forEach(f=>T.push(top+span*f))};
+  add($('.dgs'),[0,1,2,3,4].map(k=>(k+.72)/5));
+  add(pr,[.93]);
+  add(recS,Array.from({length:RN},(_,k)=>k?(k+.62)/RN:.02));
+  T.push(vbox.getBoundingClientRect().top+Y-Math.max(0,(H-vbox.offsetHeight)/2));
+  T.push($('#cierre').getBoundingClientRect().top+Y);
+  return T}
+let snapT,lastY=scrollY,dir=0,auto=false;
+function snap(){if(RM||auto)return;const H=innerHeight,y=scrollY,T=snapTargets();let best=null;
+  if(dir>0){T.forEach(t=>{if(t>y+3&&t-y<H*.35&&(best===null||t<best))best=t})}
+  else if(dir<0){T.forEach(t=>{if(t<y-3&&y-t<H*.35&&(best===null||t>best))best=t})}
+  if(best!==null){auto=true;scrollTo({top:best,behavior:'smooth'});setTimeout(()=>{auto=false;lastY=scrollY},650)}}
+addEventListener('scroll',()=>{const y=scrollY;if(!auto&&Math.abs(y-lastY)>1)dir=Math.sign(y-lastY);lastY=y;clearTimeout(snapT);if(!auto)snapT=setTimeout(snap,220)},{passive:true});
+addEventListener('wheel',()=>{if(auto){auto=false}},{passive:true});addEventListener('touchstart',()=>{auto=false;clearTimeout(snapT)},{passive:true});
+addEventListener('resize',frame);frame();
+
+/* Paleta */
+const COL=[["Naranja","#F2730A"],["Blanco","#EAEAEA"],["Negro","#202121"],["Verde","#CFE851"],["Violeta","#837BE0"],["Rosa","#FF99D6"]];
+$('#sw').innerHTML=COL.map(([n,h],i)=>`<button class="rv${i?' d'+Math.min(i,3):''}" data-h="${h}" aria-label="Copiar ${n} ${h}"><i style="background:${h}"></i><b>${n}</b><small>${h}</small></button>`).join('');
+$$('#sw button').forEach(b=>{io.observe(b);b.addEventListener('click',async()=>{const s=$('small',b);try{await navigator.clipboard.writeText(b.dataset.h);s.textContent='Copiado'}catch(_){s.textContent=b.dataset.h}setTimeout(()=>s.textContent=b.dataset.h,1400)})});
+
+/* Visor del panel */
+const pv=$('#pv'),pvImg=$('#pvImg');let pvFrom=null;
+function openPanel(src){pvFrom=document.activeElement;if(pvImg.getAttribute('src')!==src)pvImg.src=src;pv.classList.remove('zoom');pv.classList.add('open');pv.scrollTop=0;document.documentElement.style.overflow='hidden';setTimeout(()=>$('#pvClose').focus(),60)}
+function closePanel(){pv.classList.remove('open');document.documentElement.style.overflow='';if(pvFrom)pvFrom.focus({preventScroll:true})}
+$('#pvClose').addEventListener('click',closePanel);
+pvImg.addEventListener('click',()=>pv.classList.toggle('zoom'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pv.classList.contains('open'))closePanel()});
+
+/* Cierre: palabras */
+const bq=$('#bq');{let i=0;bq.innerHTML=bq.textContent.trim().split(/(?<=\.)\s+/).map(l=>l.split(' ').map(w=>`<span style="transition-delay:${(i++)*.07}s">${esc(w)}</span>`).join(' ')).join('<br>')}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#cierre').classList.add('in');o.disconnect()}}),{threshold:.3}).observe(bq);
+
+/* ================= APP (prototipo simple, solo si está en la página) ================= */
+if($('#view')){
+const FUN=[{t:"Martín Fierro",f:"Sáb 10:30",l:"Estructura de lecturas"},{t:"Cuentos de la selva",f:"Sáb 17:00",l:"Estructura de lecturas"},{t:"Poesía en voz alta",f:"Dom 11:00",l:"Microespacio norte"}];
+const AUD=[{t:"Martín Fierro",a:"José Hernández",m:132},{t:"Cuentos de la selva",a:"Horacio Quiroga",m:96},{t:"Fervor de Buenos Aires",a:"Jorge Luis Borges",m:58}];
+const st={v:"home",cur:0,sec:60,play:false,sav:new Set([0])};
+const view=$('#view'),toast=$('#toast');let tm,tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+const fmt=s=>`${Math.floor(s/60)} min`;
+function draw(){
+  $$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.v||(st.v==='play'&&b.dataset.v==='aud')));
+  const a=AUD[st.cur];let h='';
+  if(st.v==='home')h=`<h4><span>otro</span>ver</h4><p class="sub">Lecturas al aire libre para escuchar, encontrarse y disfrutar.</p>
+    <button class="ab" data-go="fun">Funciones</button><button class="ab" data-go="aud">Audiolibros</button><button class="ab" data-go="sav">Mis guardados</button>
+    <button class="ab" data-go="play">Seguir escuchando: ${esc(a.t)}<small>${fmt(st.sec)} de ${a.m} min</small></button>`;
+  if(st.v==='fun')h=`<h4>Funciones</h4><p class="sub">Itinerario del Parque de la Estación</p>`+FUN.map((f,i)=>`<button class="ab" data-sv="${i}">${esc(f.t)}<small>${f.f} · ${esc(f.l)} · ${st.sav.has(i)?'Guardada ✓':'Tocá para guardar'}</small></button>`).join('');
+  if(st.v==='aud')h=`<h4>Audiolibros</h4><p class="sub">Elegí una lectura para escuchar</p>`+AUD.map((x,i)=>`<button class="ab" data-pl="${i}">${esc(x.t)}<small>${esc(x.a)} · ${x.m} min</small></button>`).join('');
+  if(st.v==='sav'){const s=[...st.sav];h=`<h4>Mis guardados</h4><p class="sub">${s.length} función${s.length==1?'':'es'} guardada${s.length==1?'':'s'}</p>`+(s.length?s.map(i=>`<button class="ab" data-sv="${i}">${esc(FUN[i].t)}<small>${FUN[i].f} · Tocá para quitar</small></button>`).join(''):`<p class="sub">Todavía no guardaste funciones.</p><button class="ab" data-go="fun">Ver funciones</button>`)}
+  if(st.v==='play')h=`<h4>${esc(a.t)}</h4><p class="sub" style="margin-bottom:4px">${esc(a.a)}</p><p class="sub" style="margin:0" id="tm">${fmt(st.sec)} de ${a.m} min</p>
+    <div class="prog"><i id="pg" style="width:${st.sec/(a.m*60)*100}%"></i></div><div class="eq2${st.play?' on':''}">${Array.from({length:12},(x,i)=>`<i style="animation-delay:${i*.07}s"></i>`).join('')}</div>
+    <button class="ab" data-a="pp">${st.play?'Pausar':'Reproducir'}</button><button class="ab" data-a="rw">Retroceder 15 segundos</button><button class="ab" data-a="ff">Adelantar 15 segundos</button><button class="ab" data-go="home">Volver</button>`;
+  view.innerHTML=h;view.scrollTop=0;
+}
+function upd(){const a=AUD[st.cur],t=$('#tm'),p=$('#pg');if(t)t.textContent=`${fmt(st.sec)} de ${a.m} min`;if(p)p.style.width=st.sec/(a.m*60)*100+'%'}
+function setPlay(on){st.play=on;clearInterval(tm);if(on)tm=setInterval(()=>{st.sec=Math.min(AUD[st.cur].m*60,st.sec+15);upd()},400)}
+view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){st.v=d.go;draw()}
+  if(d.pl){if(+d.pl!==st.cur){st.cur=+d.pl;st.sec=0}st.v='play';setPlay(true);draw()}
+  if(d.sv){const i=+d.sv;st.sav.has(i)?(st.sav.delete(i),say('Función quitada')):(st.sav.add(i),say('Función guardada'));draw()}
+  if(d.a==='pp'){setPlay(!st.play);draw()}
+  if(d.a==='rw'){st.sec=Math.max(0,st.sec-15);upd();say('−15 segundos')}
+  if(d.a==='ff'){st.sec+=15;upd();say('+15 segundos')}
+});
+$('#tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.v=b.dataset.v;draw()}});
+draw();
+}
+
+/* ================= ESCUCHAR (lectura en voz alta) ================= */
+const oir=$('#oir'),SS=window.speechSynthesis;
+if(!SS||!window.SpeechSynthesisUtterance)oir.hidden=true;else{
+  let on=false;
+  const stop=()=>{on=false;try{SS.cancel()}catch(_){}oir.classList.remove('on');oir.setAttribute('aria-pressed','false');$('span',oir).textContent='Escuchar'};
+  oir.addEventListener('click',()=>{
+    if(on)return stop();
+    const ss=$$('main section, body > section');let cur=ss[0];ss.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s});
+    const txt=$$('h1,h2,h3,p,blockquote,summary,em',cur).filter(el=>!el.closest('.phone,.pnl,[aria-hidden]')&&el.offsetParent!==null).map(el=>el.getAttribute('aria-label')||el.textContent).join('. ').replace(/\s+/g,' ');
+    try{const u=new SpeechSynthesisUtterance(txt);u.lang='es-AR';const v=SS.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=1;u.onend=stop;u.onerror=stop;SS.cancel();SS.speak(u);on=true;oir.classList.add('on');oir.setAttribute('aria-pressed','true');$('span',oir).textContent='Detener'}catch(_){stop()}
+  });
+}
+}
+</script>
+<style>
+/* Ajuste fino: menos efectos genéricos, más composición editorial */
+h1,h2,.cap h3,.dec h3{text-wrap:balance}
+p,.lede,li{text-wrap:pretty;hanging-punctuation:first}
+.lede{line-height:1.5}
+/* Una sola forma de aparecer: fundido corto, sin deslizamiento ni escalonado */
+.rv{transform:none;transition:opacity .7s ease-out}
+.d1,.d2,.d3{transition-delay:0s}
+.fig:hover img{transform:none}
+/* Tarjetas de links: sin barrido ni zoom; el título se subraya en naranja */
+.res a{border-radius:0;background:transparent;padding:0 0 18px;border-top:2px solid var(--ink);padding-top:14px;transition:none}
+.res a::before{display:none}
+.res a:hover{color:inherit}
+.res a:hover p{color:var(--soft)}
+.res .th{border-radius:0}
+.res a:hover .th img,.res a:hover .th b{transform:none}
+.res h3,.res p,.res .go{padding-inline:0}
+.res h3{text-decoration:underline 3px transparent;text-underline-offset:6px;transition:text-decoration-color .2s}
+.res a:hover h3,.res a:focus-visible h3{text-decoration-color:var(--or)}
+/* Fotos y recuadros: esquinas rectas como en las piezas impresas, sombras más secas */
+.fig .im,.mclip,.mapw{border-radius:2px}
+.mapw{box-shadow:0 1px 0 #0003,0 10px 24px -12px #0006}
+.mapw.lg{box-shadow:0 1px 0 #0002,0 16px 40px -20px #0004}
+.cap .ci,#recorrido.go .rhead{border-radius:2px}
+.cap .more::after{border-radius:2px}
+</style>
+</body>
+</html>
